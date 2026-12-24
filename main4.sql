@@ -24,3 +24,22 @@ FROM orders AS o
 FULL OUTER JOIN  employees AS e ON o.employee_id = e.employee_id 
 
 SELECT * FROM departments CROSS JOIN categories --Like a cartisian product where we are joining every row of one table to every row of another table 
+
+
+SELECT c.first_name, c.email, o.status, o.order_id FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+WHERE o.status  = 'delivered';
+
+-- Give me orders which have not been paid
+SELECT * FROM orders as o
+LEFT JOIN payments as p ON p.order_id = o.order_id
+WHERE p.payment_id is NULL;
+
+SELEct o.order_id, o.status, oi.product_id, oi.unit_price, p.product_name, p.product_price, c.category_name, cu.first_name, cu.last_name FROM orders AS o
+LEFT JOIN order_items AS oi ON oi.order_id = o.order_id
+LEFT JOIN products AS p ON p.product_id = oi.product_id
+LEFT JOIN categories as c on c.category_id = p.category_id
+LEFT JOIN customers as cu ON cu.customer_id = o.customer_id;
+
+SELECT emp.employee_id, emp.first_name, emp.last_name, man_tb.first_name, man_tb.last_name FROM employees AS emp
+LEFT JOIN employees AS man_tb ON emp.manager_id = man_tb.employee_id;
